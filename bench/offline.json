@@ -1,0 +1,72 @@
+{
+  "suite": "vf-admission/1",
+  "seed": 42,
+  "rounds": 30,
+  "valid": 40,
+  "invalid": 71,
+  "corpus_sha256": "887a2b4af88c1dfbf4fa426da60ab28eba6ddbd2041b1ec662d7c331c1393e98",
+  "environment": {
+    "python": "3.13.3",
+    "os": "Windows",
+    "machine": "AMD64",
+    "jsonschema": "4.26.0"
+  },
+  "scores": {
+    "direct": {
+      "false_accept": 65,
+      "false_reject": 0,
+      "by_group": {
+        "derived": 12,
+        "no_change": 3,
+        "range": 24,
+        "stale": 12,
+        "structure": 2,
+        "type": 12
+      },
+      "p50_us": 9.7,
+      "p95_us": 21.6,
+      "p99_us": 37.5
+    },
+    "schema": {
+      "false_accept": 15,
+      "false_reject": 0,
+      "by_group": {
+        "no_change": 3,
+        "stale": 12
+      },
+      "p50_us": 45.2,
+      "p95_us": 91.5,
+      "p99_us": 137.5
+    },
+    "schema_state": {
+      "false_accept": 0,
+      "false_reject": 0,
+      "by_group": {},
+      "p50_us": 45.4,
+      "p95_us": 89.9,
+      "p99_us": 153.5
+    },
+    "veriflow": {
+      "false_accept": 0,
+      "false_reject": 0,
+      "by_group": {},
+      "p50_us": 52.4,
+      "p95_us": 183.8,
+      "p99_us": 277.4
+    }
+  },
+  "sqlite": {
+    "accepted": {
+      "count": 40,
+      "p50_us": 6295.7,
+      "p95_us": 7342.6,
+      "p99_us": 7591.6
+    },
+    "rejected": {
+      "count": 71,
+      "p50_us": 2211.5,
+      "p95_us": 3226.3,
+      "p99_us": 3611.5
+    }
+  }
+}

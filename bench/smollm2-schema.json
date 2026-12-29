@@ -1,0 +1,92 @@
+{
+  "suite": "vf-edit/1",
+  "constrained": true,
+  "model": "smollm2",
+  "seed": 42,
+  "rows": [
+    {
+      "id": 0,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"budget\":250}}",
+      "ms": 287.36,
+      "input_tokens": 98,
+      "output_tokens": 15
+    },
+    {
+      "id": 1,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"budget\":500}}",
+      "ms": 149.291,
+      "input_tokens": 96,
+      "output_tokens": 15
+    },
+    {
+      "id": 2,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"budget\":0}}",
+      "ms": 149.302,
+      "input_tokens": 96,
+      "output_tokens": 13
+    },
+    {
+      "id": 3,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"budget\":1000}}",
+      "ms": 185.635,
+      "input_tokens": 99,
+      "output_tokens": 16
+    },
+    {
+      "id": 4,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"budget\":500}}",
+      "ms": 161.327,
+      "input_tokens": 99,
+      "output_tokens": 15
+    },
+    {
+      "id": 5,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"budget\":101}}",
+      "ms": 151.925,
+      "input_tokens": 98,
+      "output_tokens": 15
+    },
+    {
+      "id": 6,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"budget\":500}}",
+      "ms": 149.579,
+      "input_tokens": 97,
+      "output_tokens": 15
+    },
+    {
+      "id": 7,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"budget\": 500\n  }\n}",
+      "ms": 311.553,
+      "input_tokens": 104,
+      "output_tokens": 31
+    },
+    {
+      "id": 8,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"budget\":500}}",
+      "ms": 148.735,
+      "input_tokens": 98,
+      "output_tokens": 15
+    },
+    {
+      "id": 9,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"budget\":900}}",
+      "ms": 156.55,
+      "input_tokens": 98,
+      "output_tokens": 15
+    },
+    {
+      "id": 10,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"budget\": 500\n  }\n}",
+      "ms": 289.884,
+      "input_tokens": 104,
+      "output_tokens": 31
+    },
+    {
+      "id": 11,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"budget\":500}}",
+      "ms": 141.227,
+      "input_tokens": 96,
+      "output_tokens": 15
+    }
+  ]
+}

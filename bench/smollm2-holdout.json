@@ -1,0 +1,92 @@
+{
+  "suite": "vf-holdout/1",
+  "constrained": true,
+  "model": "smollm2",
+  "seed": 42,
+  "rows": [
+    {
+      "id": 0,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"budget\": 13\n  }\n}",
+      "ms": 363.562,
+      "input_tokens": 73,
+      "output_tokens": 30
+    },
+    {
+      "id": 1,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"budget\": 745\n  }\n}",
+      "ms": 265.889,
+      "input_tokens": 74,
+      "output_tokens": 31
+    },
+    {
+      "id": 2,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"This is the content with the requested changes.\"\n  }\n}",
+      "ms": 330.721,
+      "input_tokens": 72,
+      "output_tokens": 37
+    },
+    {
+      "id": 3,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"Alpha-42\",\n    \"budget\": 512\n  }\n}",
+      "ms": 322.723,
+      "input_tokens": 83,
+      "output_tokens": 36
+    },
+    {
+      "id": 4,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"budget\": 17\n  }\n}",
+      "ms": 303.424,
+      "input_tokens": 80,
+      "output_tokens": 30
+    },
+    {
+      "id": 5,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"budget\": 99\n  }\n}",
+      "ms": 253.582,
+      "input_tokens": 73,
+      "output_tokens": 30
+    },
+    {
+      "id": 6,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"A&B\"\n  }\n}",
+      "ms": 262.437,
+      "input_tokens": 74,
+      "output_tokens": 32
+    },
+    {
+      "id": 7,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"budget\": 808\n  }\n}",
+      "ms": 257.682,
+      "input_tokens": 74,
+      "output_tokens": 31
+    },
+    {
+      "id": 8,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"This is the edited content.\",\n    \"budget\": 7\n  }\n}",
+      "ms": 349.983,
+      "input_tokens": 78,
+      "output_tokens": 40
+    },
+    {
+      "id": 9,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"This is the content to be edited.\"\n  }\n}",
+      "ms": 303.95,
+      "input_tokens": 72,
+      "output_tokens": 36
+    },
+    {
+      "id": 10,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"Two words\"\n  }\n}",
+      "ms": 250.962,
+      "input_tokens": 73,
+      "output_tokens": 31
+    },
+    {
+      "id": 11,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"budget\": 305\n  }\n}",
+      "ms": 283.974,
+      "input_tokens": 74,
+      "output_tokens": 31
+    }
+  ]
+}

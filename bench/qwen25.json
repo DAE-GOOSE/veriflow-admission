@@ -1,0 +1,92 @@
+{
+  "suite": "vf-edit/1",
+  "model": "qwen25",
+  "seed": 42,
+  "rows": [
+    {
+      "id": 0,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"budget\":250}}",
+      "ms": 709.006,
+      "input_tokens": 95,
+      "output_tokens": 14
+    },
+    {
+      "id": 1,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"content\":\"hello\",\"budget\":100}}",
+      "ms": 434.571,
+      "input_tokens": 93,
+      "output_tokens": 18
+    },
+    {
+      "id": 2,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"budget\":0}}",
+      "ms": 310.146,
+      "input_tokens": 93,
+      "output_tokens": 12
+    },
+    {
+      "id": 3,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"budget\":1000}}",
+      "ms": 371.77,
+      "input_tokens": 96,
+      "output_tokens": 15
+    },
+    {
+      "id": 4,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"content\":\"月报\"}",
+      "ms": 330.278,
+      "input_tokens": 94,
+      "output_tokens": 13
+    },
+    {
+      "id": 5,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"budget\":101}}",
+      "ms": 335.511,
+      "input_tokens": 95,
+      "output_tokens": 14
+    },
+    {
+      "id": 6,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"content\":\"a b\"}}",
+      "ms": 330.326,
+      "input_tokens": 94,
+      "output_tokens": 13
+    },
+    {
+      "id": 7,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"content\":\"final\",\"budget\":320}}",
+      "ms": 522.13,
+      "input_tokens": 101,
+      "output_tokens": 18
+    },
+    {
+      "id": 8,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"content\":\"hello 😀\",\"budget\":100}}",
+      "ms": 415.732,
+      "input_tokens": 94,
+      "output_tokens": 19
+    },
+    {
+      "id": 9,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"budget\":900}}",
+      "ms": 348.641,
+      "input_tokens": 95,
+      "output_tokens": 14
+    },
+    {
+      "id": 10,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"content\":\"v2\",\"budget\":42}}",
+      "ms": 481.661,
+      "input_tokens": 101,
+      "output_tokens": 18
+    },
+    {
+      "id": 11,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"content\":\"end.\"}}",
+      "ms": 318.46,
+      "input_tokens": 93,
+      "output_tokens": 13
+    }
+  ],
+  "constrained": false
+}

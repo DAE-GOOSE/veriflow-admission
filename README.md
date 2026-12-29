@@ -9,6 +9,8 @@
 
 An agent edits a report but sends the old checksum along with the new text. VeriFlow rejects the write to a derived field. If the agent sends just the text, VeriFlow recomputes the checksum and commits the new state and receipt together in SQLite.
 
+Version 0.6 includes [VeriFlow-Bench](bench/README.md). Replay 111 labeled candidates and 72 local model responses. The follow-up set shows where field checks help and where incorrect values still pass.
+
 Version 0.5 adds [multi-agent review](COORDINATION.md) and a [TLA+ model](formal/README.md) with a reproducible stale-write counterexample. Try `python coordination_demo.py` to race two drafts against one version.
 
 VeriFlow supports Ed25519 signatures for exported evidence and a [standalone Node.js verifier](verifier/verify.mjs). A reviewer can recompute the entire history without the original service, Python, or model access.
@@ -70,7 +72,7 @@ Hard rules block a commit. Warnings become part of its receipt. The runtime upda
 Install extras from this checkout in a virtual environment.
 
 ```sh
-python -m pip install ".[web,mcp,sign]"
+python -m pip install ".[web,mcp,sign,bench]"
 veriflow-web
 ```
 
@@ -80,6 +82,7 @@ Open [the local console](http://127.0.0.1:8765/) to inspect requests, try a reje
 
 | Component | Entry point | Scope |
 |---|---|---|
+| [Benchmark](bench/README.md) | `python -m bench.run` | Paired offline comparison and recorded model responses |
 | [Multi-agent review](COORDINATION.md) | `python coordination_demo.py` | Persistent proposals, unanimous approval, veto and cancellation |
 | [HTTP gateway](GATEWAY.md) | `veriflow-web` | Local single-user console and JSON API |
 | [MCP proxy](MCP.md) | `python mcp_demo.py` | Allowlisted read-only stdio tools |

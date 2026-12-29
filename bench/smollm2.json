@@ -1,0 +1,92 @@
+{
+  "suite": "vf-edit/1",
+  "model": "smollm2",
+  "seed": 42,
+  "rows": [
+    {
+      "id": 0,
+      "raw": "Here is the JSON object with the requested fields:\n\n```json\n{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"budget\": 250\n  }\n}\n```\n\nThis JSON object is a valid JSON object with the requested fields.",
+      "ms": 594.289,
+      "input_tokens": 98,
+      "output_tokens": 58
+    },
+    {
+      "id": 1,
+      "raw": null,
+      "ms": 738.527,
+      "input_tokens": 96,
+      "output_tokens": 96
+    },
+    {
+      "id": 2,
+      "raw": "Here is the JSON object with the requested fields:\n\n```json\n{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"budget\": 0\n  }\n}\n```\n\nThis JSON object has the requested fields:\n\n```json\n{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"budget\": 0\n  }\n}\n```",
+      "ms": 607.131,
+      "input_tokens": 96,
+      "output_tokens": 81
+    },
+    {
+      "id": 3,
+      "raw": "Here is the JSON object with the requested fields:\n\n```json\n{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"budget\": 1000\n  }\n}\n```\n\nSo the JSON object is:\n\n```json\n{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"budget\": 1000\n  }\n}\n```",
+      "ms": 740.92,
+      "input_tokens": 99,
+      "output_tokens": 85
+    },
+    {
+      "id": 4,
+      "raw": null,
+      "ms": 744.745,
+      "input_tokens": 99,
+      "output_tokens": 96
+    },
+    {
+      "id": 5,
+      "raw": "Here is the JSON object with the requested fields:\n\n```json\n{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"budget\": 101\n  }\n}\n```\n\nSo the JSON object is:\n\n```json\n{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"budget\": 101\n  }\n}\n```",
+      "ms": 632.143,
+      "input_tokens": 98,
+      "output_tokens": 83
+    },
+    {
+      "id": 6,
+      "raw": "\"draft\" and \"budget\" are not required in this case. The requested fields are: \"action\", \"patch\", and \"budget\".",
+      "ms": 239.822,
+      "input_tokens": 97,
+      "output_tokens": 30
+    },
+    {
+      "id": 7,
+      "raw": null,
+      "ms": 740.095,
+      "input_tokens": 104,
+      "output_tokens": 96
+    },
+    {
+      "id": 8,
+      "raw": "{\"action\":\"edit\",\"patch\":{\"budget\":500}}",
+      "ms": 129.288,
+      "input_tokens": 98,
+      "output_tokens": 15
+    },
+    {
+      "id": 9,
+      "raw": null,
+      "ms": 731.842,
+      "input_tokens": 98,
+      "output_tokens": 96
+    },
+    {
+      "id": 10,
+      "raw": "\"draft\" and budget are set to \"v2\" and 42 respectively.",
+      "ms": 169.86,
+      "input_tokens": 104,
+      "output_tokens": 19
+    },
+    {
+      "id": 11,
+      "raw": "Here is the JSON object with the requested fields:\n\n```json\n{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"budget\": 500\n  }\n}\n```\n\nSo the JSON object is:\n\n```json\n{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"budget\": 500\n  }\n}\n```",
+      "ms": 610.584,
+      "input_tokens": 96,
+      "output_tokens": 83
+    }
+  ],
+  "constrained": false
+}
