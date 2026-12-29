@@ -4,17 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "veriflow-admission"
-version = "0.3.0"
+version = "0.4.0"
 description = "Deterministic admission and replay for model-generated state changes"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
 
 [project.optional-dependencies]
+sign = ["cryptography>=46"]
 web = ["starlette>=0.47,<2", "uvicorn>=0.35,<1"]
 mcp = ["mcp>=1.30,<2"]
 
 [project.scripts]
+veriflow-sign = "veriflow_admission.signing:main"
 veriflow-web = "veriflow_admission.gateway:main"
 veriflow-mcp = "veriflow_admission.proxy:main"
 veriflow = "veriflow_admission.__main__:main"

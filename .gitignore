@@ -8,3 +8,7 @@ receipt*.json
 evidence-*/
 .mcp-test/
 *.history.json
+*.pem
+*.signed.json
+veriflow-v*.json
+.env
