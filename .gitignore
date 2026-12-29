@@ -1,0 +1,10 @@
+__pycache__/
+*.db*
+*.egg-info/
+build/
+dist/
+.venv/
+receipt*.json
+evidence-*/
+.mcp-test/
+*.history.json

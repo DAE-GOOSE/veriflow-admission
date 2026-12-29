@@ -1,0 +1,14 @@
+{
+  "policy": {
+    "action": "edit",
+    "fields": {"content":"text"},
+    "derived": {
+      "checksum":{"op":"sha256","from":"content"},
+      "size":{"op":"length","from":"content"}
+    },
+    "rules": [
+      {"id":"empty","field":"size","op":"min","value":1,"severity":"error"}
+    ]
+  },
+  "initial":{"content":"第一版"}
+}

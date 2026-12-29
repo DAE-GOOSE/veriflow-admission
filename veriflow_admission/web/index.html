@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriFlow · 验证控制台</title><link rel="stylesheet" href="style.css"><script src="console.js" defer></script></head>
+<body>
+<aside>
+<div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><path fill="#80aaff" d="M1 5h9l9 16-5 8z"/><path fill="#467dff" d="M13 5h8l4 7-5 8z"/><path fill="#56e8cf" d="M27 5h9L20 33h-9z"/></svg>VeriFlow</div>
+<nav><small>工作空间</small>
+<button data-page="feed"><i data-icon="activity"></i>请求监控</button>
+<button data-page="state"><i data-icon="db"></i>权威状态</button>
+<button data-page="policy"><i data-icon="shield"></i>准入策略</button>
+<small>审计</small>
+<button data-page="chain"><i data-icon="check"></i>凭证验证</button>
+</nav>
+<div class="sidefoot"><i data-icon="server"></i><div>本地网关<br><span>VeriFlow v0.3.0</span></div></div>
+</aside>
+<div class="shell">
+<header><div><i data-icon="grid"></i>控制台 <b>/</b> <strong id="crumb">请求监控</strong></div>
+<div><span id="live">连接中</span><button class="plain" id="refresh" title="刷新" aria-label="刷新"><i data-icon="refresh"></i></button></div></header>
+<main>
+<div class="heading"><div><h1 id="heading">请求监控</h1><span id="mode"></span></div>
+<div class="actions"><button id="export"><i data-icon="down"></i>导出证据</button><button class="primary" id="new"><i data-icon="plus"></i>新建请求</button></div></div>
+<div id="stats"></div>
+<div id="feed">
+<section class="list"><div class="tools"><h2>请求记录</h2><div class="filters"><label><i data-icon="search"></i><input type="search" placeholder="搜索当前页" aria-label="搜索当前页" id="search"></label>
+<select id="filter" aria-label="筛选状态"><option value="">全部状态</option><option value="committed">已提交</option><option value="rejected">已拒绝</option><option value="retry">已重试</option></select></div></div>
+<div class="scroll"><table><thead><tr><th>请求 ID</th><th>变更字段</th><th>准入结果</th><th>版本</th><th>时间</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><span id="total"></span><div><button id="prev" aria-label="上一页">‹</button><button id="next" aria-label="下一页">›</button></div></div></section>
+<section class="inspect"><div class="tools"><h2>请求详情</h2><button class="plain" id="copy" title="复制详情" aria-label="复制详情"><i data-icon="copy"></i></button></div><div id="detail"></div></section>
+</div>
+<section id="other" hidden></section>
+</main></div>
+<dialog><form id="editor"><div class="tools"><h2>新建请求</h2><button class="plain" id="cancel" type="button" aria-label="关闭">×</button></div>
+<div class="pad"><p id="base"></p><label>请求 ID<input required maxlength="128" id="rid"></label>
+<label>候选意图 · JSON<textarea id="raw" spellcheck="false" rows="10" required></textarea></label>
+<div id="error" role="alert"></div><div class="actions"><button type="button" id="bad">填入拒绝示例</button><button class="primary" id="send">提交验证</button></div></div>
+</form></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

@@ -1,0 +1,11 @@
+{
+  "tools": {
+    "measure": {
+      "description": "Count Unicode code points in a non-empty string, up to 256 characters.",
+      "mode": "read_only",
+      "input": {"text": {"type": "text", "min": 1, "max": 256}},
+      "output": {"count": {"type": "int", "min": 1, "max": 256}},
+      "checks": [{"input": "text", "op": "length", "output": "count"}]
+    }
+  }
+}
