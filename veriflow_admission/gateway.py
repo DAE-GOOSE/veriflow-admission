@@ -12,6 +12,7 @@ from starlette.routing import Route
 
 from . import Journal, Rejected, canonical, parse, verify_chain
 from .core import require, shape
+from .intent import validate_contract
 
 DEMO = {
     "policy": {
@@ -30,11 +31,20 @@ DEMO = {
 
 
 class Gateway(Journal):
-    def __init__(self, db, config, demo=False):
+    def __init__(self, db, config, demo=False, *, grants=None):
         shape(config, ("policy", "initial"))
         self.config = parse(canonical(config))
         self.demo = demo
+        self._grants = parse(canonical(grants)) if grants is not None else {}
+        require(type(self._grants) is dict, "expected a grant map")
         super().__init__(db, config["policy"], config["initial"])
+        require(bool(self._grants) == ("intent" in config["policy"]),
+                "required intent mode and operator grants must be configured together")
+        for request_id, grant in self._grants.items():
+            shape(grant, ("version","contract"))
+            require(0 < len(request_id) <= 128 and type(grant["version"]) is int
+                    and grant["version"] >= 0, "invalid grant")
+            validate_contract(self.config["policy"], grant["contract"])
         with self._transaction() as conn:
             require(not conn.execute("SELECT 1 FROM sqlite_master WHERE name='vf_roles'").fetchone(),
                     "use a dedicated gateway database")
@@ -72,7 +82,15 @@ class Gateway(Journal):
             shape(body, ("request_id", "version", "intent"))
             raw = canonical(body["intent"])
             require(len(raw) <= 65536, "candidate too large")
-            receipt = self._submit(conn, parse(raw), body["request_id"], body["version"])
+            contract = None
+            if self._grants:
+                rid = body["request_id"]
+                require(type(rid) is str and rid in self._grants, "no host grant")
+                grant = self._grants[rid]
+                require(body["version"] == grant["version"], "grant version mismatch")
+                contract = grant["contract"]
+            receipt = self._submit(conn, parse(raw), body["request_id"], body["version"],
+                                   contract=contract)
             version = receipt["version"]
             status = "retry" if version <= current["version"] else "committed"
         except Rejected as exc:
@@ -184,12 +202,14 @@ def main():
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--db", type=Path)
     p.add_argument("--config", type=Path)
+    p.add_argument("--grants", type=Path)
     opts = p.parse_args()
     if opts.config and not opts.db:
         p.error("provide a dedicated --db for custom policy")
     config = parse(opts.config.read_text(encoding="utf-8-sig")) if opts.config else DEMO
     db = opts.db or Path("veriflow-demo.db")
-    app = create_app(Gateway(db, config, demo=not opts.config), opts.port)
+    grants = parse(opts.grants.read_text(encoding="utf-8-sig")) if opts.grants else None
+    app = create_app(Gateway(db, config, demo=not opts.config, grants=grants), opts.port)
     uvicorn.run(app, host="127.0.0.1", port=opts.port, proxy_headers=False, access_log=False)
 
 

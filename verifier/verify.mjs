@@ -1,4 +1,4 @@
-// Independent vf/0.1 transition replay and vf/signed-bundle/1 signature verification.
+// Independent vf/0.1 and vf/0.2 transition replay and vf/signed-bundle/1 signature verification.
 // Only built-in Node modules. No gateway, Python or npm dependencies.
 import { createHash, createPublicKey, verify } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -35,7 +35,12 @@ function canon(x, depth = 0) {
 }
 
 function compile(p) {
-  shape(p, ['action','fields','derived','rules']);
+  const required = ['action','fields','derived','rules'];
+  if (object(p) && Object.hasOwn(p,'intent')) {
+    check(p.intent === 'required', 'invalid intent mode');
+    required.push('intent');
+  }
+  shape(p,required);
   check(named(p.action) && object(p.fields) && keys(p.fields).length &&
         object(p.derived) && Array.isArray(p.rules), 'bad policy');
   const kinds = new Map(Object.entries(p.fields));
@@ -95,6 +100,39 @@ function apply(p,order,previous,patch) {
   return {state,warnings,recomputed};
 }
 
+function enforce(p,previous,next,contract) {
+  check(object(contract) && keys(contract).length > 0,'intent contract required');
+  const changed = keys(p.fields).filter(k => previous[k] !== next[k]);
+  check(equal(changed,keys(contract)),'changed fields differ from contract');
+  for (const k of changed) {
+    shape(contract[k],['op','value']);
+    const {op,value} = contract[k];
+    const old = previous[k], actual = next[k];
+    const appropriate = v => typeof v === typeof old;
+    let ok = false;
+    switch (op) {
+      case 'set':
+        ok = actual === value;
+        break;
+      case 'copy':
+        ok = named(value) && Object.hasOwn(p.fields,value) && actual === previous[value];
+        break;
+      case 'add':
+        ok = Number.isSafeInteger(old) && Number.isSafeInteger(value) &&
+             BigInt(actual) === BigInt(old) + BigInt(value);
+        break;
+      case 'append':
+        ok = typeof old === 'string' && typeof value === 'string' && actual === old + value;
+        break;
+      case 'one_of':
+        ok = Array.isArray(value) && value.every(appropriate) &&
+             new Set(value).size === value.length && value.includes(actual);
+        break;
+    }
+    check(ok,'intent mismatch: '+k);
+  }
+}
+
 function replay(bundle,expected) {
   shape(bundle,['policy','initial','history','head']);
   const {policy:p,initial,history,head} = bundle;
@@ -114,6 +152,11 @@ function replay(bundle,expected) {
     const change = apply(p,order,before.state,intent.patch);
     const version = before.version + 1;
     const body = {protocol:'vf/0.1',policy,request_id,before,intent,version,...change};
+    if (p.intent === 'required') {
+      enforce(p,before.state,change.state,receipt.contract);
+      body.protocol = 'vf/0.2';
+      body.contract = receipt.contract;
+    }
     const next = hash(body);
     check(equal(receipt,{...body,head:next}), 'receipt mismatch at version '+version);
     before = {state:change.state,version,head:next};

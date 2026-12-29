@@ -64,3 +64,7 @@ python -m veriflow_admission verify-bundle veriflow-v9.json TRUSTED_HEAD
 ## 适用范围
 
 单机单用户开发用途。仅绑定 127.0.0.1，检查 Host、Origin 和请求头，不开启跨域。X-VeriFlow 是固定标记，不提供身份认证。同机程序可读写数据。不要映射公网、部署到多人共享服务器或写入机密。该版本没有自动清理、签名或多租户隔离。
+
+## vf/0.2 · Optional intent contracts
+
+See [intent contract rules, gateway grants and replay](INTENT.md). Policies with intent set to required include the host contract in every receipt. Policies without that field retain vf/0.1 behavior.

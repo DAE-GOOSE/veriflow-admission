@@ -9,6 +9,8 @@
 
 An agent edits a report but sends the old checksum along with the new text. VeriFlow rejects the write to a derived field. If the agent sends just the text, VeriFlow recomputes the checksum and commits the new state and receipt together in SQLite.
 
+Version 0.7 adds [host-defined intent contracts](INTENT.md). Check an exact value, increment, suffix, copy or allowed choice before committing. Run `python intent_demo.py` to compare a rejected edit with a deterministic candidate.
+
 Version 0.6 includes [VeriFlow-Bench](bench/README.md). Replay 111 labeled candidates and 72 local model responses. The follow-up set shows where field checks help and where incorrect values still pass.
 
 Version 0.5 adds [multi-agent review](COORDINATION.md) and a [TLA+ model](formal/README.md) with a reproducible stale-write counterexample. Try `python coordination_demo.py` to race two drafts against one version.

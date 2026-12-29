@@ -86,7 +86,7 @@ async function detail(a){
  const changed=Object.fromEntries(Object.keys(r.state).filter(k=>r.state[k]!==r.before.state[k]).map(k=>[k,[r.before.state[k],r.state[k]]]));
  const steps=a.status==='retry'?['匹配历史请求','返回原始凭证']:['候选格式与版本通过','重算派生字段 · '+r.recomputed.length+' 项','规则检查 · '+r.warnings.length+' 个警告','原子提交至 v'+r.version];
  box.innerHTML+='<div class="steps"><h3>验证过程</h3>'+steps.map(x=>'<div class="step"><i>'+icon('check')+'</i>'+x+'</div>').join('')+'</div>'+
- (r.warnings.length?'<h3>规则警告</h3>'+block(r.warnings):'')+'<h3>候选变更</h3>'+block(r.intent.patch)+
+ (r.warnings.length?'<h3>规则警告</h3>'+block(r.warnings):'')+(r.contract?'<h3>宿主意图契约</h3>'+block(r.contract):'')+'<h3>候选变更</h3>'+block(r.intent.patch)+
  '<details><summary>状态变化 · 旧值 → 新值</summary>'+block(changed)+'</details><button class="wide" id="receipt">查看执行凭证</button><div id="proof" hidden>'+block(r)+'</div>';
  $('#receipt').onclick=()=>{$('#proof').hidden=!$('#proof').hidden;$('#receipt').textContent=$('#proof').hidden?'查看执行凭证':'收起执行凭证'};
 }
@@ -104,7 +104,7 @@ $('#export').onclick=async()=>{try{
 $('#new').onclick=()=>{
  if(!data)return;
  base=data.snapshot.version;
- $('#rid').value='req-'+crypto.randomUUID().slice(0,8);$('#base').textContent='基准版本 v'+base+' · 请求将写入当前环境';
+ $('#rid').value='req-'+crypto.randomUUID().slice(0,8);$('#base').textContent='基准版本 v'+base+(data.policy.intent?' · 请使用宿主授权的请求 ID':' · 请求将写入当前环境');
  const key=Object.keys(data.policy.fields)[0];
  $('#raw').value=pretty({action:data.policy.action,patch:data.demo?{content:'文档更新 · '+(base+1)}:{[key]:data.snapshot.state[key]}});
  $('#error').textContent='';$('dialog').showModal();

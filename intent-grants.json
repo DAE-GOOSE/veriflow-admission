@@ -1,0 +1,8 @@
+{
+  "budget-01": {"version":0,"contract":{"budget":{"op":"add","value":50}}},
+  "edit-02": {"version":1,"contract":{
+    "content":{"op":"append","value":" approved"},
+    "backup":{"op":"copy","value":"content"},
+    "status":{"op":"one_of","value":["reviewed","published"]}
+  }}
+}

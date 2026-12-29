@@ -26,3 +26,7 @@ JSON 限制为 ASCII 键的对象、数组、Unicode 标量字符串、绝对值
 ## 可选协调层
 
 v0.5 的 [审阅协议](COORDINATION.md) 在提交前增加角色分离和全票审阅，复用 vf/0.1 状态转移与凭证格式。[有限状态模型](formal/README.md) 检查了并发审阅与提交的交错。
+
+## vf/0.2 · Optional intent contracts
+
+See [intent contract rules, gateway grants and replay](INTENT.md). Policies with intent set to required include the host contract in every receipt. Policies without that field retain vf/0.1 behavior.

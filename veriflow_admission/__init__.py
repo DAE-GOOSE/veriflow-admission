@@ -29,7 +29,8 @@ def verify(policy, before, receipt):
     require(type(receipt) is dict and {"intent", "request_id"} <= receipt.keys(),
             "invalid receipt")
     raw = canonical(receipt)
-    expected = transition(p, before, receipt["intent"], receipt["request_id"])
+    expected = transition(p, before, receipt["intent"], receipt["request_id"],
+                          contract=receipt.get("contract"))
     require(raw == canonical(expected), "receipt mismatch")
     return snapshot(expected)
 
@@ -83,26 +84,29 @@ class Journal:
             self._read(db)
             return [parse(row[0]) for row in db.execute("SELECT data FROM events ORDER BY version")]
 
-    def submit(self, raw, *, request_id, version):
+    def submit(self, raw, *, request_id, version, contract=None):
         require(type(raw) is str and len(raw) <= 65536, "expected bounded JSON text")
         intent = parse(raw)
         with self._transaction() as db:
-            return self._submit(db, intent, request_id, version)
+            return self._submit(db, intent, request_id, version, contract=contract)
 
-    def _submit(self, db, intent, request_id, version):
+    def _submit(self, db, intent, request_id, version, *, contract=None):
         require(not db.execute("SELECT 1 FROM sqlite_master WHERE name='vf_roles'").fetchone(),
                 "review required")
         require(type(version) is int and type(request_id) is str, "bad metadata")
         canonical(request_id)
+        if contract is not None:
+            contract = parse(canonical(contract))
         current = self._read(db)
         old = db.execute("SELECT data FROM events WHERE request=?", (request_id,)).fetchone()
         if old:
             r = parse(old[0])
-            require(r["intent"] == intent and r["before"]["version"] == version,
+            require(r["intent"] == intent and r.get("contract") == contract
+                    and r["before"]["version"] == version,
                     "request id conflict")
             return r
         require(version == current["version"], "stale version")
-        receipt = transition(parse(self._policy), current, intent, request_id)
+        receipt = transition(parse(self._policy), current, intent, request_id, contract=contract)
         self._insert(db, receipt)
         return receipt
 

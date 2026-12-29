@@ -40,3 +40,7 @@ The file is exactly the UTF-8 encoding of the canonical object below, without BO
 Use the restricted JSON from [vf/0.1](PROTOCOL.md). Sort ASCII object keys lexicographically, preserve array order, encode Unicode without normalization and restrict integers to the safe range. Sign the UTF-8 canonical encoding of the array `["vf/signed-bundle/1",bundle]` with Ed25519. Encode the 64-byte signature as 128 lowercase hexadecimal characters. The public key is supplied externally. Any additional envelope fields are rejected.
 
 The reference verifier runs offline. It reconstructs genesis from the policy and initial values, re-applies patches, checks unique request IDs, evaluates rules and recomputes state, warnings, dependency order and hashes. Replay compares the entire reconstructed receipt with the supplied receipt. Verification requires both a valid signature and a consistent history. The verifier reads the entire file into memory, so bound file sizes before processing untrusted input.
+
+## vf/0.2 · Optional intent contracts
+
+See [intent contract rules, gateway grants and replay](INTENT.md). Policies with intent set to required include the host contract in every receipt. Policies without that field retain vf/0.1 behavior.

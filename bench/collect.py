@@ -41,7 +41,7 @@ def prompt(target):
             ' and '.join(k + ' to ' + json.dumps(v, ensure_ascii=False) for k,v in target.items()) + '.')
 
 
-def collect(client, endpoint, model, targets, seed, key, constrained=False):
+def collect(client, endpoint, model, targets, seed, key, constrained=False, *, make_prompt=prompt, suite=None):
     url = urlsplit(endpoint)
     local = url.hostname in ("localhost","127.0.0.1","::1")
     if url.scheme != "https" and not (url.scheme == "http" and local and not key):
@@ -49,7 +49,7 @@ def collect(client, endpoint, model, targets, seed, key, constrained=False):
     headers = {"Authorization": "Bearer " + key} if key else {}
     rows = []
     for i, target in enumerate(targets):
-        body = dict(model=model, messages=[dict(role="user", content=prompt(target))],
+        body = dict(model=model, messages=[dict(role="user", content=make_prompt(target))],
                     temperature=0, max_tokens=96)
         if seed is not None:
             body["seed"] = seed
@@ -69,7 +69,7 @@ def collect(client, endpoint, model, targets, seed, key, constrained=False):
             raw = candidate("chat", data)
         rows.append(dict(id=i, raw=raw, ms=ms, input_tokens=usage.get("prompt_tokens"),
                          output_tokens=usage.get("completion_tokens")))
-    return dict(suite="vf-holdout/1" if targets is HOLDOUT else "vf-edit/1", constrained=constrained, model=model, seed=seed, rows=rows)
+    return dict(suite=suite or ("vf-holdout/1" if targets is HOLDOUT else "vf-edit/1"), constrained=constrained, model=model, seed=seed, rows=rows)
 
 
 def main():
@@ -78,7 +78,9 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--url", required=True)
     parser.add_argument("--seed", type=int)
-    parser.add_argument("--holdout", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--holdout", action="store_true")
+    mode.add_argument("--transforms", action="store_true")
     parser.add_argument("--constrained", action="store_true")
     parser.add_argument("--use-key", action="store_true", help="Use VERIFLOW_CHAT_KEY over HTTPS")
     args = parser.parse_args()
@@ -86,7 +88,13 @@ def main():
         parser.error("choose a new output file")
     key = os.environ["VERIFLOW_CHAT_KEY"] if args.use_key else None
     with httpx.Client(timeout=90, trust_env=False, follow_redirects=False) as client:
-        result = collect(client, args.url, args.model, HOLDOUT if args.holdout else TARGETS, args.seed, key, args.constrained)
+        if args.transforms:
+            from .intent import TRANSFORMS, instruction
+            result = collect(client, args.url, args.model, TRANSFORMS, args.seed, key,
+                             args.constrained, make_prompt=instruction, suite="vf-transform/1")
+        else:
+            result = collect(client, args.url, args.model, HOLDOUT if args.holdout else TARGETS,
+                             args.seed, key, args.constrained)
     with args.output.open("x",encoding="utf-8") as f:
         json.dump(result, f, indent=2, ensure_ascii=False)
 

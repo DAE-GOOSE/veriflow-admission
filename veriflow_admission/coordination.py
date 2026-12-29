@@ -1,5 +1,6 @@
 """Durable proposal review. Only the trusted host assigns roles and calls finish."""
 from . import Journal, canonical, digest, parse, verify_chain
+from .intent import validate_contract
 from .core import name, require, shape, transition, Rejected
 
 
@@ -57,7 +58,7 @@ class Coordinator:
             return [p for (raw,) in rows if (p := parse(raw))["status"] == "pending"
                     and actor not in p["votes"]]
 
-    def propose(self, actor, raw, *, request_id, version):
+    def propose(self, actor, raw, *, request_id, version, contract=None):
         require(actor in parse(self._roles)["proposers"], "unknown proposer")
         require(type(request_id) is str and 0 < len(request_id) <= 128 and type(version) is int,
                 "bad metadata")
@@ -66,6 +67,9 @@ class Coordinator:
         shape(intent, ("action", "patch"))
         require(type(intent["action"]) is str and type(intent["patch"]) is dict, "invalid intent")
         body = dict(request_id=request_id, version=version, proposer=actor, intent=intent)
+        if contract is not None:
+            body["contract"] = parse(canonical(contract))
+        validate_contract(parse(self._journal._policy), body.get("contract"))
         canonical(body)
         with self._journal._transaction() as db:
             row = db.execute("SELECT data FROM vf_proposals WHERE id=?", (request_id,)).fetchone()
@@ -120,10 +124,13 @@ class Coordinator:
                 p.update(status="stale", reason="stale version")
             else:
                 body = {k:p[k] for k in ("request_id","version","proposer","intent")}
+                if "contract" in p:
+                    body["contract"] = p["contract"]
                 require(p["token"] == digest(["vf/review/1", before["head"], roles, body]),
                         "proposal mismatch")
                 try:
-                    receipt = transition(parse(self._journal._policy), before, p["intent"], request_id)
+                    receipt = transition(parse(self._journal._policy), before, p["intent"], request_id,
+                                         contract=p.get("contract"))
                 except Rejected as exc:
                     p.update(status="rejected", reason=str(exc))
                 else:

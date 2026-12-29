@@ -1,0 +1,92 @@
+{
+  "suite": "vf-transform/1",
+  "constrained": true,
+  "model": "smollm2",
+  "seed": 42,
+  "rows": [
+    {
+      "id": 0,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"draft\",\n    \"budget\": 100\n  }\n}",
+      "ms": 522.436,
+      "input_tokens": 79,
+      "output_tokens": 38
+    },
+    {
+      "id": 1,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"draft\",\n    \"budget\": 100\n  }\n}",
+      "ms": 358.835,
+      "input_tokens": 79,
+      "output_tokens": 33
+    },
+    {
+      "id": 2,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"draft\",\n    \"budget\": 100\n  }\n}",
+      "ms": 350.944,
+      "input_tokens": 79,
+      "output_tokens": 33
+    },
+    {
+      "id": 3,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"draft\",\n    \"budget\": 100\n  }\n}",
+      "ms": 346.198,
+      "input_tokens": 80,
+      "output_tokens": 33
+    },
+    {
+      "id": 4,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"draft\",\n    \"budget\": 100\n  }\n}",
+      "ms": 365.893,
+      "input_tokens": 80,
+      "output_tokens": 33
+    },
+    {
+      "id": 5,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"draft\",\n    \"budget\": 100\n  }\n}",
+      "ms": 353.063,
+      "input_tokens": 78,
+      "output_tokens": 33
+    },
+    {
+      "id": 6,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"draft\"\n  }\n}",
+      "ms": 266.504,
+      "input_tokens": 80,
+      "output_tokens": 25
+    },
+    {
+      "id": 7,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"draft\"\n  }\n}",
+      "ms": 279.088,
+      "input_tokens": 82,
+      "output_tokens": 25
+    },
+    {
+      "id": 8,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"draft\"\n  }\n}",
+      "ms": 289.02,
+      "input_tokens": 81,
+      "output_tokens": 25
+    },
+    {
+      "id": 9,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"draft\",\n    \"budget\": 100\n  }\n}",
+      "ms": 336.298,
+      "input_tokens": 81,
+      "output_tokens": 33
+    },
+    {
+      "id": 10,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"draft\"\n  }\n}",
+      "ms": 266.304,
+      "input_tokens": 81,
+      "output_tokens": 25
+    },
+    {
+      "id": 11,
+      "raw": "{\n  \"action\": \"edit\",\n  \"patch\": {\n    \"content\": \"draft\",\n    \"budget\": 100\n  }\n}",
+      "ms": 347.311,
+      "input_tokens": 82,
+      "output_tokens": 33
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "policy": {
+    "action": "edit",
+    "intent": "required",
+    "fields": {"budget":"int","content":"text","status":"text","backup":"text"},
+    "derived": {"checksum":{"from":"content","op":"sha256"}},
+    "rules": [
+      {"id":"budget_limit","field":"budget","op":"max","value":1000,"severity":"error"}
+    ]
+  },
+  "initial": {"budget":100,"content":"draft","status":"open","backup":""}
+}

@@ -72,7 +72,11 @@ def derive(op, value):
 
 
 def compile_policy(p):
-    shape(p, ["action", "fields", "derived", "rules"])
+    required = ["action", "fields", "derived", "rules"]
+    if type(p) is dict and "intent" in p:
+        require(p["intent"] == "required", "invalid intent mode")
+        required.append("intent")
+    shape(p, required)
     fields, derived = p["fields"], p["derived"]
     require(name(p["action"]) and type(fields) is dict and fields
             and type(derived) is dict and type(p["rules"]) is list, "bad policy")
@@ -138,7 +142,8 @@ def materialize(p, state, patch=None):
     return out, warnings, updated
 
 
-def transition(p, before, intent, request_id):
+def transition(p, before, intent, request_id, *, contract=None):
+    from .intent import enforce
     shape(intent, ["action", "patch"])
     require(intent["action"] == p["action"], "wrong action")
     require(type(request_id) is str and 0 < len(request_id) <= 128, "bad request id")
@@ -146,4 +151,7 @@ def transition(p, before, intent, request_id):
     body = dict(protocol="vf/0.1", policy=digest(p), request_id=request_id,
                 before=before, intent=intent, state=after, version=before["version"] + 1,
                 warnings=warnings, recomputed=updated)
+    enforce(p, before["state"], after, contract)
+    if contract is not None:
+        body.update(protocol="vf/0.2", contract=contract)
     return dict(body, head=digest(body))

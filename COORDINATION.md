@@ -87,3 +87,7 @@ Votes survive a restart. The standard Journal.submit and Gateway APIs reject dir
 - 可用 evidence() 导出已提交的状态变更，沿用 v0.4 的证据包签名。投票记录保存在本地，签名不证明审阅人身份或投票真实性。
 
 查看 [TLA+ 模型、检查结果与反例](formal/README.md)。
+
+## vf/0.2 · Optional intent contracts
+
+See [intent contract rules, gateway grants and replay](INTENT.md). Policies with intent set to required include the host contract in every receipt. Policies without that field retain vf/0.1 behavior.

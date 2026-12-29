@@ -21,6 +21,8 @@ jobs:
       - run: python -m unittest -v
       - run: python -m veriflow_admission demo
       - run: python coordination_demo.py
+      - run: python intent_demo.py
+      - run: python -m bench.intent bench/qwen25-transforms.json bench/smollm2-transforms.json
       - run: python -m bench.run --rounds 2
       - run: python -m bench.score bench/qwen25.json bench/smollm2.json
   model:
