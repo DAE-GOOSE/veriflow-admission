@@ -9,7 +9,9 @@
 
 An agent edits a report but sends the old checksum along with the new text. VeriFlow rejects the write to a derived field. If the agent sends just the text, VeriFlow recomputes the checksum and commits the new state and receipt together in SQLite.
 
-Version 0.4 adds Ed25519 signatures for exported evidence and a [standalone Node.js verifier](verifier/verify.mjs). A reviewer can recompute the entire history without the original service, Python, or model access.
+Version 0.5 adds [multi-agent review](COORDINATION.md) and a [TLA+ model](formal/README.md) with a reproducible stale-write counterexample. Try `python coordination_demo.py` to race two drafts against one version.
+
+VeriFlow supports Ed25519 signatures for exported evidence and a [standalone Node.js verifier](verifier/verify.mjs). A reviewer can recompute the entire history without the original service, Python, or model access.
 
 ## Try the example
 
@@ -78,6 +80,7 @@ Open [the local console](http://127.0.0.1:8765/) to inspect requests, try a reje
 
 | Component | Entry point | Scope |
 |---|---|---|
+| [Multi-agent review](COORDINATION.md) | `python coordination_demo.py` | Persistent proposals, unanimous approval, veto and cancellation |
 | [HTTP gateway](GATEWAY.md) | `veriflow-web` | Local single-user console and JSON API |
 | [MCP proxy](MCP.md) | `python mcp_demo.py` | Allowlisted read-only stdio tools |
 | [Signing](SIGNING.md) | `veriflow-sign --help` | Offline signatures over a full gateway export |

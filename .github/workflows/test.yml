@@ -20,3 +20,16 @@ jobs:
       - run: python -m pip install ".[mcp,web,sign]"
       - run: python -m unittest -v
       - run: python -m veriflow_admission demo
+      - run: python coordination_demo.py
+  model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Fetch official TLC 1.8.0
+        run: curl -fLsS --retry 3 -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar
+      - name: Verify tool digest, check invariants and reproduce the negative control
+        run: python3 formal/check.py tla2tools.jar

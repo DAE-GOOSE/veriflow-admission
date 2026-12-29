@@ -36,6 +36,8 @@ class Gateway(Journal):
         self.demo = demo
         super().__init__(db, config["policy"], config["initial"])
         with self._transaction() as conn:
+            require(not conn.execute("SELECT 1 FROM sqlite_master WHERE name='vf_roles'").fetchone(),
+                    "use a dedicated gateway database")
             conn.execute("""CREATE TABLE IF NOT EXISTS attempts(
                 seq INTEGER PRIMARY KEY, at INTEGER, status TEXT, body TEXT,
                 reason TEXT, version INTEGER, elapsed INTEGER)""")

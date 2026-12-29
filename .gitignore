@@ -12,3 +12,4 @@ evidence-*/
 *.signed.json
 veriflow-v*.json
 .env
+formal/*_TTrace_*

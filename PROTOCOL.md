@@ -22,3 +22,7 @@ JSON 限制为 ASCII 键的对象、数组、Unicode 标量字符串、绝对值
 ## 可选签名
 
 完整的网关凭证包可以在离线重放后签名。详见 [vf/signed-bundle/1](SIGNING.md)。
+
+## 可选协调层
+
+v0.5 的 [审阅协议](COORDINATION.md) 在提交前增加角色分离和全票审阅，复用 vf/0.1 状态转移与凭证格式。[有限状态模型](formal/README.md) 检查了并发审阅与提交的交错。

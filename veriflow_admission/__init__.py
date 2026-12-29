@@ -90,6 +90,8 @@ class Journal:
             return self._submit(db, intent, request_id, version)
 
     def _submit(self, db, intent, request_id, version):
+        require(not db.execute("SELECT 1 FROM sqlite_master WHERE name='vf_roles'").fetchone(),
+                "review required")
         require(type(version) is int and type(request_id) is str, "bad metadata")
         canonical(request_id)
         current = self._read(db)
@@ -101,6 +103,10 @@ class Journal:
             return r
         require(version == current["version"], "stale version")
         receipt = transition(parse(self._policy), current, intent, request_id)
-        db.execute("INSERT INTO events VALUES(?,?,?)",
-                   (receipt["version"], request_id, canonical(receipt)))
+        self._insert(db, receipt)
         return receipt
+
+    @staticmethod
+    def _insert(db, receipt):
+        db.execute("INSERT INTO events VALUES(?,?,?)",
+                   (receipt["version"], receipt["request_id"], canonical(receipt)))
